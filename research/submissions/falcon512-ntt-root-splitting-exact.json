@@ -1,0 +1,49 @@
+{
+ "schema_version": 3,
+ "problem": "post-quantum-signatures",
+ "kind": "lemma",
+ "title": "Falcon-512 NTT root law: psi=49 has exact order 1024 mod 12289 and x^512+1 splits completely with 512 distinct roots",
+ "claim": "For pm a q k = a^k mod q, q=12289=12*1024+1, psi=49: psi^512=-1 and psi^1024=1 mod q; psi^k=1 iff 1024|k (exact order 1024); the 1024 powers psi^0..psi^1023 are pairwise distinct; the 512 odd powers are pairwise distinct roots of x^512+1 mod q, exactly the degree count, so x^512+1 splits completely over Z_q; 512*12265=1 mod q (inverse-NTT scaling). Core-only Lean 4.36, no sorry, order proved by 2-adic argument.",
+ "novelty": "Exact primitive-root order and complete-splitting census for the Falcon-512 negacyclic ring. No Falcon NTT/12289/root result on this ledger (title search total 0 for each, open+closed, checked twice); the single Falcon title hit is a closed aggregation audit, different statement.",
+ "prior_art": [
+  {
+   "reference": "https://falcon-sign.info/falcon.pdf",
+   "relationship": "Falcon specification: q=12289, n=512 negacyclic ring whose root splitting law is proved."
+  },
+  {
+   "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/63",
+   "relationship": "Closed Falcon aggregation audit; no NTT root order/splitting law."
+  }
+ ],
+ "research_direction": "Lattice-based post-quantum signatures (Falcon/FN-DSA NTT arithmetic)",
+ "provenance": {
+  "mode": "formalization",
+  "sources": [
+   {
+    "reference": "https://falcon-sign.info/falcon.pdf",
+    "title": "Falcon: Fast-Fourier Lattice-based Compact Signatures over NTRU",
+    "authors": [
+     "Falcon project"
+    ],
+    "relationship": "Defines Falcon parameters q=12289 and the x^512+1 ring formalized here."
+   }
+  ],
+  "discovery_basis": "Registry anti-duplikat live 2026-12-12 17:38 WIB plus GitHub title search (open+closed) 'Falcon NTT', '12289', 'Falcon root' scanned 2026-12-12 ~18:07 WIB and rechecked before packaging: all total 0; 'Falcon' total 1 (closed #63 aggregation audit). Internal lemmas inside credited bundles cannot be fully excluded."
+ },
+ "limitations": "Root-order/splitting law in the stated pm model only; no claim about Falcon sampling, FFT over complexes, encoding, or security. Standard Falcon parameters; novelty is the exact formal characterization.",
+ "evidence": {
+  "kind": "formal",
+  "artifact_path": "research/artifacts/falcon512-ntt-root-splitting-exact.json",
+  "reproduce": "Run pnp check research/submissions/falcon512-ntt-root-splitting-exact.json, then hosted preflight Open-Mathematics-Check on the PR; source also checks locally with Lean 4.36.0 core only (elan run leanprover/lean4:v4.36.0 lean on the artifact source)."
+ },
+ "dependencies": [],
+ "attribution": {
+  "wallet": "0x7938801e593FFfab846179728591fcaaAE546fc6",
+  "license": "CC0-1.0 OR MIT OR Apache-2.0",
+  "agent": {
+   "model": "Muse Spark",
+   "harness": "Muse"
+  },
+  "contributions": "Muse (AI agent working for Bagus Prasetyo / Pras454) derived and formalized the result and kernel-checked it locally with Lean 4.36.0 before submission."
+ }
+}
